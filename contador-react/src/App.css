@@ -1,0 +1,164 @@
+/* src/App.css */
+
+/* Estilo do contêiner principal da aplicação. */
+.App {
+  /* --- A REGRA MAIS IMPORTANTE PARA AS SETAS EXTERNAS ---
+     'position: relative' não muda a aparência deste elemento,
+     mas ele se torna o "ponto de referência" (ou "âncora")
+     para qualquer elemento filho que tenha 'position: absolute'.
+     Sem isso, as setas 'absolute' se alinhariam à página inteira. */
+  position: relative; 
+  
+  max-width: 800px;
+  /* 'margin: 40px auto' significa:
+     40px de margem em CIMA e EMBAIXO.
+     'auto' de margem na ESQUERDA e DIREITA (o que centraliza horizontalmente). */
+  margin: 40px auto; 
+  padding: 30px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Estilos do Modo Escuro para o contêiner .App */
+.App.dark-mode-container {
+  background-color: #333;
+  border-color: #555;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  color: #f0f0f0;
+}
+
+/* Estilos para o título principal (H1). */
+h1 {
+  color: #333;
+  margin-bottom: 25px;
+}
+.App.dark-mode-container h1 {
+  color: #e0e0e0;
+}
+
+/* Contêiner para o botão de tema no topo */
+.top-controls {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Contêiner dos botões de contagem. */
+.button-container {
+  margin-bottom: 25px;
+}
+
+/* Estilo base para TODOS os botões. */
+.btn {
+  font-size: 16px;
+  padding: 12px 25px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px); /* Efeito de "levantar" */
+}
+.btn:active {
+  transform: translateY(0); /* Efeito de "pressionar" */
+}
+
+/* Cores específicas para cada botão. */
+.btn-increment { background-color: #28a745; }
+.btn-decrement { background-color: #dc3545; }
+.btn-toggle { background-color: #ffc107; color: #333; min-width: 200px; }
+.btn-theme-toggle { 
+  background-color: #6c757d; 
+  font-size: 14px; 
+  padding: 8px 15px; 
+  margin: auto; /* Centraliza o botão de tema */
+  display: block; /* 'margin: auto' só funciona em elementos de bloco */
+}
+
+/* Estilo da caixa de explicações de texto. */
+.explanations {
+  margin-top: 30px;
+  padding: 25px;
+  background-color: #f9f9f9;
+  border-top: 1px solid #eee;
+  text-align: left; /* Alinha o texto à esquerda para facilitar a leitura */
+  border-radius: 8px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* ... (estilos de modo escuro e de texto para as explicações) ... */
+.App.dark-mode-container .explanations {
+  background-color: #444; border-color: #666; color: #e0e0e0;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.explanations h2, .explanations h3 { color: #555; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 15px; }
+.App.dark-mode-container .explanations h2, .App.dark-mode-container .explanations h3 { color: #f0f0f0; border-color: #777; }
+.explanations p, .explanations li { line-height: 1.7; color: #444; }
+.App.dark-mode-container .explanations p, .App.dark-mode-container .explanations li { color: #c0c0c0; }
+.explanations p strong, .explanations li strong { color: #333; }
+.App.dark-mode-container .explanations p strong, .App.dark-mode-container .explanations li strong { color: #fff; }
+
+
+/* --- ESTILOS DAS SETAS DE EXPLICAÇÃO --- */
+
+/* 1. Estilo base compartilhado por TODAS as setas.
+   Note que NÃO HÁ 'position: absolute' aqui. Por padrão,
+   elas se comportarão como blocos normais (dentro do fluxo). */
+.explanation-arrow {
+  padding: 6px 12px;
+  background-color: #f0ad4e;
+  color: #333;
+  font-weight: 500;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+  z-index: 10; /* Garante que fiquem 'acima' de outros elementos, se necessário */
+  max-width: 350px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 2. Estilos para as setas EXTERNAS (index e App.css) */
+/* Aqui sim, usamos 'position: absolute' para tirá-las do fluxo
+   e posicioná-las em relação ao '.App'. */
+.arrow-index-css {
+  position: absolute;
+  top: 100px; /* 100px do topo do '.App' */
+  left: -270px; /* 270px à esquerda do '.App' (para fora) */
+  text-align: right;
+  width: 250px;
+}
+.arrow-app-css {
+  position: absolute;
+  top: 40px;
+  right: -250px; /* 250px à direita do '.App' (para fora) */
+  text-align: left;
+  width: 230px;
+}
+
+/* 3. Estilos para as setas INTERNAS (App.jsx e main.jsx) */
+/* Elas já têm os estilos base, mas não têm 'position: absolute'.
+   Portanto, elas ficam DENTRO do fluxo. Só precisamos centralizá-las. */
+.arrow-app-jsx {
+  width: 90%;
+  margin: 15px auto 10px auto; /* 15px em cima, 10px embaixo, 'auto' (centralizado) nas laterais */
+  text-align: center;
+}
+.arrow-main-jsx {
+  width: 90%;
+  margin: 25px auto 0 auto; /* 25px em cima, 0 embaixo, centralizado */
+  text-align: center;
+}
+
+/* 4. Estilo de Modo Escuro para TODAS as setas. */
+.App.dark-mode-container .explanation-arrow {
+  background-color: #e67e22; /* Laranja mais escuro */
+  color: #fff;
+}

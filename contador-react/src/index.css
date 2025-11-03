@@ -1,0 +1,51 @@
+/* src/index.css */
+
+/* :root é um seletor que representa o topo do seu documento (a raiz).
+   É o lugar padrão para definir "variáveis globais" de CSS, 
+   como fontes, cores principais, etc. */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* O seletor 'body' aplica estilos à página inteira. */
+body {
+  /* Remove margens padrão do navegador. */
+  margin: 0;
+
+  /* --- O COMBO DE CENTRALIZAÇÃO PERFEITA --- */
+  /* 1. Transforma o 'body' em um "container flex". */
+  display: flex;
+  /* 2. Centraliza os filhos horizontalmente (eixo X). */
+  justify-content: center;
+  /* 3. Centraliza os filhos verticalmente (eixo Y). */
+  align-items: center;
+  /* ------------------------------------------- */
+  
+  /* Garante que a página sempre ocupe, no mínimo, a altura total da tela. */
+  /* Sem isso, 'align-items: center' não funcionaria. */
+  min-height: 100vh; /* 100vh = 100% da Altura da Tela (Viewport Height) */
+
+  /* Define a cor de fundo padrão (Modo Claro). */
+  background-color: #f0f2f5;
+  
+  /* Define a cor de texto padrão (Modo Claro). */
+  color: #213547;
+  
+  /* Animação suave. Quando a cor de fundo mudar,
+     ela não mudará "instantaneamente", mas em 0.3 segundos. */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- A MÁGICA DO MODO ESCURO GLOBAL --- */
+/* Este seletor é MUITO importante.
+   Ele diz: "Se o <body> TAMBÉM tiver a classe '.dark-mode'..." */
+body.dark-mode {
+  /* "...então, use esta cor de fundo..." */
+  background-color: #212529;
+  /* "...e esta cor de texto." */
+  color: #f8f9fa;
+}
+/* (Esta classe '.dark-mode' é adicionada e removida 
+   pelo JavaScript no nosso App.jsx!) */
